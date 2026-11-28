@@ -48,7 +48,7 @@
     }
 
     function rotuloStatus(status) {
-        if (status === "confirmado") return "Inscricao confirmada";
+        if (status === "confirmado") return "Inscrição confirmada";
         if (status === "pago") return "Pagamento recebido";
         return "Aguardando confirmacao";
     }
@@ -154,7 +154,12 @@
         if (error || data !== true) {
             await client.auth.signOut();
             estadoDeslogado();
-            mensagem("Esta conta nao esta autorizada como administradora.", true);
+            if (error) {
+                console.error("Falha ao verificar permissao de administradora:", error.code || error.message || error);
+                mensagem("Login realizado, mas nao foi possivel verificar a permissao. Confira se a funcao sou_administradora esta configurada no Supabase.", true);
+            } else {
+                mensagem("Login realizado, mas esta conta ainda nao foi autorizada como administradora. Adicione o UUID dela em private.admin_users no Supabase.", true);
+            }
             return;
         }
         estadoLogado(sessao.user.email);
