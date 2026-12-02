@@ -161,16 +161,16 @@
                 localStorage.removeItem(chaveTentativa);
                 localStorage.removeItem(chaveAssinatura);
             } catch (erroLimpeza) {
-                console.warn("A inscricao foi gravada, mas nao foi possivel limpar a chave temporaria da sessao.");
+                console.warn("A inscrição foi gravada, mas nao foi possivel limpar a chave temporaria da sessao.");
             }
             form.reset();
-            mostrar("Inscricao enviada com sucesso!", false);
+            mostrar("Inscrição enviada com sucesso!", false);
         } catch (erro) {
-            console.error("Falha ao enviar inscricao:", erro && erro.code ? erro.code : erro);
+            console.error("Falha ao enviar inscrição:", erro && erro.code ? erro.code : erro);
             mostrar(mensagemErroEnvio(erro), true);
         } finally {
             botao.disabled = false;
-            botao.textContent = "Enviar inscricao";
+            botao.textContent = "Enviar inscrição";
         }
     });
 })();
